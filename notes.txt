@@ -1,0 +1,213 @@
+# 📝 Linux Learning Notes
+
+🔥 Day 1: Linux Overview
+
+🎯 Goal
+Understand Linux fundamentals: components, architecture, and how the OS works.
+
+🖥 What is Linux?
+Linux is an open-source operating system that manages hardware and software resources.
+Acts as a bridge between user and machine.
+
+⚙️ Key Components
+
+Kernel – Core of Linux, manages CPU, memory, storage, devices.
+Example: Connecting a USB → kernel detects it & loads driver
+
+Bootloader – Loads kernel into memory at startup.
+Example: GRUB menu → choose Linux / Windows / recovery
+
+Shell – Command-line interface to interact with the kernel.
+Example:
+$ ls   # list directory contents
+
+Other Components:
+- Init System: starts services after boot (systemd, initd)
+- File System: hierarchical storage (/, ext4, Btrfs)
+- User Space: apps & libraries outside kernel (Firefox, glibc)
+- Desktop Environment: GUI like GNOME, KDE, XFCE
+- Daemons: background services (sshd, logging)
+
+🔗 How Components Work Together
+Bootloader → Kernel → Init System → User Environment
+Users interact via shell or desktop GUI. Applications communicate with kernel for hardware access.
+
+---
+
+🔥 Day 2: File & Directory Management — Basic
+
+🎯 Goal
+Learn basic Linux file/directory commands and hidden file handling.
+
+📂 Directory Navigation
+- pwd → Show current directory
+Example:
+$ pwd
+/home/varun/linux-practice
+
+- ls → List files
+- ls -a → Include hidden files
+Example:
+$ ls -a
+.  ..  .env  logs  src  backup
+
+- cd <dir> → Change directory
+Example:
+$ cd logs
+$ pwd
+/home/varun/linux-practice/logs
+
+- mkdir <dir> → Create directory
+Example:
+$ mkdir test-dir
+$ ls
+logs  src  backup  test-dir
+
+📄 Creating Files & Directories
+- touch <file> → Create empty file
+Example:
+$ touch example.txt
+$ ls
+example.txt
+
+- mkdir <dir1> <dir2> → Create multiple directories
+Example:
+$ mkdir dir1 dir2
+$ ls
+dir1  dir2  example.txt
+
+- tree → Show structure
+Example:
+$ tree -a
+myproject/
+├── .env
+├── logs/
+├── src/
+└── backup/
+
+🔄 Copy, Move, Rename, Delete
+- cp <source> <destination> → Copy file
+- mv <source> <destination> → Move/rename
+- rm <file> → Delete file
+- rm -r <dir> → Delete directory recursively
+Example:
+$ cp logs/audit.log backup/audit-backup.log
+$ mv logs/users.log logs/user-configuration.log
+$ rm -r src/index.html
+
+🙈 Hidden Files
+- Files starting with `.` are hidden
+- Show hidden files: ls -a / tree -a
+- Ignore in Git: add to .gitignore
+Example:
+.env
+.gitignore
+
+🔍 Searching
+- find -name "*.log" → Find files by name
+- find -type f → All files
+- find -type d → All directories
+Example:
+$ find -name "*.log"
+logs/audit.log
+logs/user-configuration.log
+
+⚡ Quick Tips
+- Use Tab for auto-completion
+- Confirm file exists before rm
+- Stop a running command with Ctrl + C
+
+---
+
+🔥 Day 3: Advanced File & Directory Management (Project Simulation)
+
+🎯 Goal
+Practice advanced operations: bulk handling, searching, logging, archiving, and cleanup.
+
+📂 1. Setup Project Structure
+Example:
+cd ~/linux-practice
+mkdir -p myproject/{src,config,logs,backups,deploy}
+touch myproject/src/app.js myproject/src/utils.js
+touch myproject/config/{nginx.conf,db.conf}
+touch myproject/logs/{access.log,error.log}
+
+✅ Verify:
+$ tree myproject
+myproject
+├── backups
+├── config
+│   ├── db.conf
+│   └── nginx.conf
+├── deploy
+├── logs
+│   ├── access.log
+│   └── error.log
+└── src
+    ├── app.js
+    └── utils.js
+
+📂 2. Bulk File Operations
+Create multiple files:
+$ touch myproject/src/file{1..5}.js
+
+Copy all JS files to backups:
+$ cp myproject/src/*.js myproject/backups/
+
+Move them back:
+$ mv myproject/backups/file*.js myproject/src/
+
+✅ Verify:
+$ ls myproject/src
+$ ls myproject/backups
+
+🔍 3. Advanced Find & Copy
+Copy all .conf files to deploy:
+$ find myproject/config -name "*.conf" -exec cp {} myproject/deploy/ \;
+
+Copy only .js files from src to deploy:
+$ find myproject/src -name "*.js" -exec cp {} myproject/deploy/ \;
+
+✅ Verify:
+$ ls myproject/deploy
+
+📝 4. Add Content & Logging
+Write to config:
+$ echo "server { listen 80; root /var/www/html; }" > myproject/config/nginx.conf
+
+Append timestamp to logs:
+$ echo "Error at $(date)" >> myproject/logs/error.log
+$ echo "Access at $(date)" >> myproject/logs/access.log
+
+Check logs:
+$ cat myproject/logs/error.log
+$ cat myproject/logs/access.log
+
+📦 5. Archiving & Compression
+Create tarball of src:
+$ tar -cvf myproject/backups/src-backup.tar myproject/src
+
+Compress logs:
+$ gzip myproject/logs/error.log
+
+✅ Verify:
+$ ls -lh myproject/logs  # error.log.gz
+
+🧹 6. Selective Cleanup
+Delete all .js files in deploy:
+$ find myproject/deploy -name "*.js" -delete
+
+Remove extracted backup folder:
+$ rm -r myproject/backups/src-backup
+
+📊 7. Reflection & Visualization
+See project tree:
+$ tree -a myproject
+
+Check file types & sizes:
+$ ls -lhR myproject
+
+Search by time (modified last 1 min):
+$ find myproject -mmin -1
+
+✅ End of Day 3 Notes
